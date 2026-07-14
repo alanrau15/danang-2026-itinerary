@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="20260213-20260218 峴港自由行每日行程、時間軸與 Google 地圖路線。" />
+  <title>20260213-20260218 峴港自由行</title>
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #65717c;
+      --paper: #eef4f3;
+      --panel: #ffffff;
+      --line: #d8e3e1;
+      --ocean: #1f8a99;
+      --ocean-dark: #11616c;
+      --leaf: #3f7d68;
+      --coral: #df6d61;
+      --sun: #f0b955;
+      --night: #263238;
+      --shadow: 0 18px 44px rgba(31, 41, 51, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(180deg, #fbfcfb 0%, var(--paper) 100%);
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", Arial, sans-serif;
+      line-height: 1.58;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    .shell {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+    }
+    .side {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      padding: 24px 18px;
+      color: #fff;
+      background: linear-gradient(180deg, #263238, #20292f);
+    }
+    .side h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+    .side p {
+      margin: 8px 0 18px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.92rem;
+    }
+    .nav {
+      display: grid;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .nav a {
+      display: grid;
+      grid-template-columns: 62px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+      min-height: 54px;
+      padding: 8px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      color: rgba(255, 255, 255, 0.86);
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .nav b {
+      display: grid;
+      place-items: center;
+      height: 38px;
+      border-radius: 8px;
+      color: #1f2933;
+      background: var(--sun);
+      white-space: nowrap;
+    }
+    .nav span {
+      min-width: 0;
+      font-size: 0.94rem;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+    .share {
+      display: grid;
+      gap: 5px;
+      margin-top: 18px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .share strong {
+      color: #fff;
+      font-size: 0.92rem;
+    }
+    .share a {
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 0.78rem;
+      overflow-wrap: anywhere;
+      text-decoration: none;
+    }
+    .main {
+      min-width: 0;
+      padding: 28px clamp(16px, 4vw, 44px) 48px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+      gap: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(31, 138, 153, 0.22);
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(31, 138, 153, 0.16), rgba(240, 185, 85, 0.13)), #fbfcfb;
+      box-shadow: var(--shadow);
+    }
+    .hero h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.08;
+    }
+    .hero p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-weight: 800;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .hero > div {
+      min-width: 0;
+    }
+    .hero-panel {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      align-content: start;
+    }
+    .metric {
+      min-width: 0;
+      min-height: 92px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.84);
+    }
+    .metric b {
+      display: block;
+      font-size: 1.5rem;
+      line-height: 1.1;
+      color: var(--ocean-dark);
+    }
+    .metric span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .highlight {
+      min-width: 0;
+      min-height: 116px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--ocean);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 12px 28px rgba(31, 41, 51, 0.08);
+    }
+    .highlight:nth-child(2) { border-top-color: var(--coral); }
+    .highlight:nth-child(3) { border-top-color: var(--leaf); }
+    .highlight:nth-child(4) { border-top-color: var(--sun); }
+    .highlight b {
+      display: block;
+      font-size: 1.02rem;
+    }
+    .highlight span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.9rem;
+      overflow-wrap: anywhere;
+    }
+    .day {
+      margin-top: 18px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow);
+    }
+    .day-head {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .day-date {
+      display: grid;
+      place-items: center;
+      min-height: 58px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--ocean-dark);
+      font-weight: 900;
+      text-align: center;
+    }
+    .day-kicker {
+      margin: 0 0 4px;
+      color: var(--coral);
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+    .day h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+      line-height: 1.18;
+    }
+    .day-head p:not(.day-kicker) {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .chips span {
+      padding: 5px 10px;
+      border: 1px solid rgba(31, 138, 153, 0.18);
+      border-radius: 8px;
+      background: rgba(31, 138, 153, 0.1);
+      color: var(--ocean-dark);
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+    .route {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 8px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--ocean-dark), #2d6d62);
+    }
+    .route strong,
+    .route span {
+      display: block;
+    }
+    .route span {
+      color: rgba(255, 255, 255, 0.76);
+      font-weight: 800;
+      font-size: 0.9rem;
+      overflow-wrap: anywhere;
+    }
+    .route a {
+      width: fit-content;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      text-decoration: none;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .timeline {
+      list-style: none;
+      margin: 16px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+    .timeline li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 86px minmax(0, 1fr) 34px;
+      gap: 14px;
+      align-items: start;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .timeline time {
+      color: var(--ocean-dark);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .timeline strong {
+      display: block;
+      font-size: 1.03rem;
+      line-height: 1.34;
+      overflow-wrap: anywhere;
+    }
+    .timeline span {
+      display: inline-block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+    .timeline b {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      color: var(--ocean-dark);
+      background: rgba(31, 138, 153, 0.11);
+      font-size: 0.82rem;
+    }
+    .footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 1fr; }
+      .side {
+        position: static;
+        height: auto;
+      }
+      .nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .highlights {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .main {
+        padding: 16px 10px 32px;
+        max-width: 100vw;
+        overflow-x: hidden;
+      }
+      .side {
+        padding: 18px 12px;
+      }
+      .nav,
+      .highlights,
+      .hero-panel {
+        grid-template-columns: 1fr;
+      }
+      .hero,
+      .day {
+        padding: 16px;
+      }
+      .day-head {
+        grid-template-columns: 74px minmax(0, 1fr);
+        gap: 12px;
+      }
+      .day-date {
+        min-height: 50px;
+      }
+      .route {
+        grid-template-columns: 1fr;
+      }
+      .route a {
+        width: 100%;
+        text-align: center;
+        white-space: normal;
+      }
+      .hero p,
+      .highlight span,
+      .day-head p:not(.day-kicker),
+      .timeline strong {
+        word-break: break-all;
+      }
+      .timeline li {
+        grid-template-columns: 62px minmax(0, 1fr);
+      }
+      .timeline b {
+        display: none;
+      }
+    }
+    @media print {
+      html { scroll-behavior: auto; }
+      body { background: #fff; }
+      .shell { display: block; }
+      .side { position: static; height: auto; color: var(--ink); background: #fff; }
+      .nav, .share, .route a { display: none; }
+      .main { padding: 0; }
+      .hero, .day, .highlight { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="side">
+      <h1>20260213-20260218<br />峴港自由行</h1>
+      <p>每日時間軸、停留時間與 Google 地圖路線。</p>
+      <nav class="nav" aria-label="每日行程">
+        <a href="#day1"><b>2/13</b><span>抵達峴港，入住海灘別墅</span></a><a href="#day2"><b>2/14</b><span>粉紅教堂、韓市場與龍橋夜景</span></a><a href="#day3"><b>2/15</b><span>靈應寺、椰子船與會安古城</span></a><a href="#day4"><b>2/16</b><span>巴拿山與市區市場</span></a><a href="#day5"><b>2/17</b><span>飯店放鬆、購物與 AURA SPA</span></a><a href="#day6"><b>2/18</b><span>退房前往峴港機場</span></a>
+      </nav>
+      <div class="share">
+        <strong>公開連結</strong>
+        <a href="https://alanrau15.github.io/danang-2026-itinerary/" target="_blank" rel="noopener">https://alanrau15.github.io/danang-2026-itinerary/</a>
+      </div>
+    </aside>
+    <main class="main">
+      <section class="hero">
+        <div>
+          <h2>峴港 2/13–2/18<br />每日行程</h2>
+          <p>6 天自由行｜海灘度假村、市區採買<br />會安古城、巴拿山與 SPA 放鬆。</p>
+        </div>
+        <div class="hero-panel" aria-label="行程摘要">
+          <div class="metric"><b>6天</b><span>2026/02/13 出發</span></div>
+          <div class="metric"><b>44</b><span>個停留點</span></div>
+          <div class="metric"><b>49時45分</b><span>停留時間合計</span></div>
+          <div class="metric"><b>1頁</b><span>手機可直接開啟</span></div>
+        </div>
+      </section>
+      <section class="highlights" aria-label="行程重點">
+        <div class="highlight"><b>海灘度假村</b><span>Danang Marriott Resort & Spa 作為每日出發與回程據點。</span></div>
+        <div class="highlight"><b>市區採買</b><span>韓市場、Lotte Mart、Vincom Plaza 與便利補給點。</span></div>
+        <div class="highlight"><b>會安半日</b><span>椰子船、古城老街、咖啡與 Morning Glory 晚餐。</span></div>
+        <div class="highlight"><b>放鬆行程</b><span>Herbal Oasis、Sunny Spa、Serene Spa、AURA SPA。</span></div>
+      </section>
+      
+      <article class="day" id="day1">
+        <div class="day-head">
+          <div class="day-date">2/13</div>
+          <div>
+            <p class="day-kicker">第1天 · 2026/02/13</p>
+            <h2>抵達峴港，入住海灘別墅</h2>
+            <p>機場接上度假村，採買補給後安排海鮮晚餐與 SPA。</p>
+          </div>
+        </div>
+        <div class="chips">
+          <span>抵達</span><span>採買</span><span>海鮮</span><span>SPA</span>
+        </div>
+        <div class="route">
+          <div>
+            <strong>當日路線</strong>
+            <span>6 個停留點 · 停留合計 7時04分</span>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%B3%B4%E6%B8%AF%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4&amp;destination=Danang+Marriott+Resort+%26+Spa%2C+Non+Nuoc+Beach+Villas&amp;travelmode=driving&amp;waypoints=Danang+Marriott+Resort+%26+Spa%2C+Non+Nuoc+Beach+Villas%7CLotte+Mart+Supermarket%7CH%E1%BA%A3i+s%E1%BA%A3n+M%E1%BB%99c+qu%C3%A1n+%C4%90%C3%A0+N%E1%BA%B5ng%7CHerbal+Oasis+Spa+%28+Massage+-+Hair+wash+-+Nails+-+Waxing+-+Eyelashes+%29" target="_blank" rel="noopener">開啟 Google 地圖路線</a>
+        </div>
+        <ol class="timeline">
+          
+        <li>
+          <time>16:25</time>
+          <div>
+            <strong>峴港國際機場</strong>
+            <span>停留 00時39分</span>
+          </div>
+          <b aria-label="第 1 站">1</b>
+        </li>
+        <li>
+          <time>17:29</time>
+          <div>
+            <strong>Danang Marriott Resort &amp; Spa, Non Nuoc Beach Villas</strong>
+            <span>停留 00時57分</span>
+          </div>
+          <b aria-label="第 2 站">2</b>
+        </li>
+        <li>
+          <time>18:42</time>
+          <div>
+            <strong>Lotte Mart Supermarket</strong>
+            <span>停留 01時00分</span>
+          </div>
+          <b aria-label="第 3 站">3</b>
+        </li>
+        <li>
+          <time>19:54</time>
+          <div>
+            <strong>Hải sản Mộc quán Đà Nẵng</strong>
+            <span>停留 01時46分</span>
+          </div>
+          <b aria-label="第 4 站">4</b>
+        </li>
+        <li>
+          <time>21:48</time>
+          <div>
+            <strong>Herbal Oasis Spa ( Massage - Hair wash - Nails - Waxing - Eyelashes )</strong>
+            <span>停留 01時42分</span>
+          </div>
+          <b aria-label="第 5 站">5</b>
+        </li>
+        <li>
+          <time>23:44</time>
+          <div>
+            <strong>Danang Marriott Resort &amp; Spa, Non Nuoc Beach Villas</strong>
+            <span>停留 01時00分</span>
+          </div>
+          <b aria-label="第 6 站">6</b>
+        </li>
+        </ol>
+      </article>
+      <article class="day" id="day2">
+        <div class="day-head">
+          <div class="day-date">2/14</div>
+          <div>
+            <p class="day-kicker">第2天 · 2026/02/14</p>
+            <h2>粉紅教堂、韓市場與龍橋夜景</h2>
+            <p>市區採買、午餐、按摩與遊艇餐廳晚餐，晚上到龍橋看夜景。</p>
+          </div>
+        </div>
+        <div class="chips">
+          <span>粉紅教堂</span><span>韓市場</span><span>按摩</span><span>龍橋</span>
+        </div>
+        <div class="route">
+          <div>
+            <strong>當日路線</strong>
+            <span>13 個停留點 · 停留合計 12時23分</span>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Danang+Marriott+Resort+%26+Spa%2C+Non+Nuoc+Beach+Villas&amp;destination=Danang+Marriott+Resort+%26+Spa%2C+Non+Nuoc+Beach+Villas&amp;travelmode=driving&amp;waypoints=%E5%B3%B4%E6%B8%AF%E7%B2%89%E7%B4%85%E6%95%99%E5%A0%82+%28Da+Nang+Cathedral%29%7C%E9%9F%93%E5%B8%82%E5%A0%B4+%28Han+Market%29%7CNh%C3%A0+h%C3%A0ng+NH%C3%80+B%E1%BA%BEP+CH%E1%BB%A2+H%C3%80N%7CTi%E1%BB%87m+V%C3%A0ng+So%E1%BA%A1n+H%C3%A0%7CJOLY+MART+Y%C3%AAn+B%C3%A1i%7CSi%C3%AAu+th%E1%BB%8B+%C4%90i%E1%BB%87n+m%C3%A1y+XANH%7CDanang+Marriott+Resort+%26+Spa%2C+Non+Nuoc+Beach+Villas%7CSunny+Spa%7CThe+View+-+Yacht+Restaurant+Da+Nang%7C%E5%B3%B4%E6%B8%AF%E9%BE%8D%E6%A9%8B+Dragon+Bridge%7CFull+Market" target="_blank" rel="noopener">開啟 Google 地圖路線</a>
+        </div>
+        <ol class="timeline">
+          
+        <li>
+          <time>09:00</time>
+          <div>
+            <strong>Danang Marriott Resort &amp; Spa, Non Nuoc Beach Villas</strong>
+            <span>停留 01時50分</span>
+          </div>
+          <b aria-label="第 1 站">1</b>
+        </li>
+        <li>
+          <time>11:13</time>
+          <div>
+            <strong>峴港粉紅教堂 (Da Nang Cathedral)</strong>
+            <span>停留 00時13分</span>
+          </div>
+          <b aria-label="第 2 站">2</b>
+        </li>
+        <li>
+          <time>11:30</time>
+          <div>
+            <strong>韓市場 (Han Market)</strong>
+            <span>停留 00時47分</span>
+          </div>
+          <b aria-label="第 3 站">3</b>
+        </li>
+        <li>
+          <time>12:20</time>
+          <div>
+            <strong>Nhà hàng NHÀ BẾP CHỢ HÀN</strong>
+            <span>停留 00時50分</span>
+          </div>
+          <b aria-label="第 4 站">4</b>
+        </li>
+        <li>
+          <time>13:14</time>
+          <div>
+            <strong>Tiệm Vàng Soạn Hà</strong>
+            <span>停留 00時10分</span>
+          </div>
+          <b aria-label="第 5 站">5</b>
+        </li>
+        <li>
+          <time>13:28</time>
+          <div>
+            <strong>JOLY MART Yên Bái</strong>
+            <span>停留 00時07分</span>
+          </div>
+          <b aria-label="第 6 站">6</b>
+        </li>
+        <li>
+          <time>13:39</time>
+          <div>
+            <strong>Siêu thị Điện máy XANH</strong>
+            <span>停留 00時11分</span>
+          </div>
+          <b aria-label="第 7 站">7</b>
+        </li>
+        <li>
+          <time>14:12</time>
+          <div>
+            <strong>Danang Marriott Resort &amp; Spa, Non Nuoc Beach Villas</strong>
+            <span>停留 02時58分</span>
+          </div>
+          <b aria-label="第 8 站">8</b>
+        </li>
+        <li>
+          <time>17:22</time>
+          <div>
+            <strong>Sunny Spa</strong>
+            <span>停留 01時23分</span>
+          </div>
+          <b aria-label="第 9 站">9</b>
+        </li>
+        <li>
+          <time>18:56</time>
+          <div>
+            <strong>The View - Yacht Restaurant Da Nang</strong>
+            <span>停留 02時00分</span>
+          </div>
+          <b aria-label="第 10 站">10</b>
+        </li>
+        <li>
+          <time>21:06</time>
+          <div>
+            <strong>峴港龍橋 Dragon Bridge</strong>
+            <span>停留 00時39分</span>
+          </div>
+          <b aria-label="第 11 站">11</b>
+        </li>
+        <li>
+          <time>22:03</time>
+          <div>
+            <strong>Full Market</strong>
+            <span>停留 00時15分</span>
+          </div>
+          <b aria-label="第 12 站">12</b>
+        </li>
+        <li>
+          <time>22:21</time>
+          <div>
+            <strong>Danang Marriott Resort &amp; Spa, Non Nuoc Beach Villas</strong>
+            <span>停留 01時00分</span>
+          </div>
+          <b aria-label="第 13 站">13</b>
+        </li>
+        </ol>
+      </article>
+      <article class="day" id="day3">
+        <div class="day-head">
+          <div class="day-date">2/15</div>
+          <div>
+            <p class="day-kicker">第3天 · 2026/02/15</p>
+            <h2>靈應寺、椰子船與會安古城</h2>
+            <p>上午往山茶半島，下午到會安，晚上安排古城晚餐。</p>
+          </div>
+        </div>
+        <div class="chips">
+          <span>靈應寺</span><span>椰子船</span><span>會安</span><span>晚餐</span>
+        </div>
+        <div class="route">
+          <div>
+            <strong>當日路線</strong>
+            <span>10 個停留點 · 停留合計 11時30分</span>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Danang+Marriott+Resort+%26+Spa%2C+Non+Nuoc+Beach+Villas&amp;destination=Danang+Marriott+Resort+%26+Spa%2C+Non+Nuoc+Beach+Villas&amp;travelmode=driving&amp;waypoints=%E9%9D%88%E6%87%89%E5%AF%BA%7CQu%C3%A1n+Phu%CC%81+H%C3%B4%CC%80ng%7CHanh+Coconut%E6%A4%B0%E5%AD%90%E8%88%B9%7CB%C3%A1nh+Mi%CC%80+Ph%C6%B0%E1%BB%A3ng%7CHighlands+Coffee+Hoang+Dieu%7CSerene+Spa+%26+Massage+-+Hoi+An+Branch%7C%E6%9C%83%E5%AE%89%E5%8F%A4%E5%9F%8E%E8%80%81%E8%A1%97+%28Hoi+An+ancient+town%29%7CMorning+Glory+Signature" target="_blank" rel="noopener">開啟 Google 地圖路線</a>
+        </div>
+        <ol class="timeline">
+          
+        <li>
+          <time>09:00</time>
+          <div>
+            <strong>Danang Marriott Resort &amp; Spa, Non Nuoc Beach Villas</strong>
+            <span>停留 01時00分</span>
+          </div>
+          <b aria-label="第 1 站">1</b>
+        </li>
+        <li>
+          <time>10:05</time>
+          <div>
+            <strong>靈應寺</strong>
+            <span>停留 01時02分</span>
+          </div>
+          <b aria-label="第 2 站">2</b>
+        </li>
+        <li>
+          <time>11:29</time>
+          <div>
+            <strong>Quán Phú Hồng</strong>
+            <span>停留 00時36分</span>
+          </div>
+          <b aria-label="第 3 站">3</b>
+        </li>
+        <li>
+          <time>13:10</time>
+          <div>
+            <strong>Hanh Coconut椰子船</strong>
+            <span>停留 01時00分</span>
+          </div>
+          <b aria-label="第 4 站">4</b>
+        </li>
+        <li>
+          <time>14:22</time>
+          <div>
+            <strong>Bánh Mì Phượng</strong>
+            <span>停留 00時10分</span>
+          </div>
+          <b aria-label="第 5 站">5</b>
+        </li>
+        <li>
+          <time>14:33</time>
+          <div>
+            <strong>Highlands Coffee Hoang Dieu</strong>
+            <span>停留 01時47分</span>
+          </div>
+          <b aria-label="第 6 站">6</b>
+        </li>
+        <li>
+          <time>16:25</time>
+          <div>
+            <strong>Serene Spa &amp; Massage - Hoi An Branch</strong>
+            <span>停留 01時15分</span>
+          </div>
+          <b aria-label="第 7 站">7</b>
+        </li>
+        <li>
+          <time>16:55</time>
+          <div>
+            <strong>會安古城老街 (Hoi An ancient town)</strong>
+            <span>停留 01時35分</span>
+          </div>
+          <b aria-label="第 8 站">8</b>
+        </li>
+        <li>
+          <time>18:45</time>
+          <div>
+            <strong>Morning Glory Signature</strong>
+            <span>停留 02時05分</span>
+          </div>
+          <b aria-label="第 9 站">9</b>
+        </li>
+        <li>
+          <time>21:21</time>
+          <div>
+            <strong>Danang Marriott Resort &amp; Spa, Non Nuoc Beach Villas</strong>
+            <span>停留 01時00分</span>
+          </div>
+          <b aria-label="第 10 站">10</b>
+        </li>
+        </ol>
+      </article>
+      <article class="day" id="day4">
+        <div class="day-head">
+          <div class="day-date">2/16</div>
+          <div>
+            <p class="day-kicker">第4天 · 2026/02/16</p>
+            <h2>巴拿山與市區市場</h2>
+            <p>早上出發巴拿山，回程安排康恩市場與韓市場採買。</p>
+          </div>
+        </div>
+        <div class="chips">
+          <span>巴拿山</span><span>康恩市場</span><span>韓市場</span><span>採買</span>
+        </div>
+        <div class="route">
+          <div>
+            <strong>當日路線</strong>
+            <span>5 個停留點 · 停留合計 7時05分</span>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Danang+Marriott+Resort+%26+Spa%2C+Non+Nuoc+Beach+Villas&amp;destination=Danang+Marriott+Resort+%26+Spa%2C+Non+Nuoc+Beach+Villas&amp;travelmode=driving&amp;waypoints=%E5%B7%B4%E6%8B%BF%E5%B1%B1+%28Ba+Na+Hills%29%7C%E5%BA%B7%E6%81%A9%E5%B8%82%E5%A0%B4%28Con+Market%29%7C%E9%9F%93%E5%B8%82%E5%A0%B4+%28Han+Market%29" target="_blank" rel="noopener">開啟 Google 地圖路線</a>
+        </div>
+        <ol class="timeline">
+          
+        <li>
+          <time>07:00</time>
+          <div>
+            <strong>Danang Marriott Resort &amp; Spa, Non Nuoc Beach Villas</strong>
+            <span>停留 00時30分</span>
+          </div>
+          <b aria-label="第 1 站">1</b>
+        </li>
+        <li>
+          <time>08:10</time>
+          <div>
+            <strong>巴拿山 (Ba Na Hills)</strong>
+            <span>停留 04時28分</span>
+          </div>
+          <b aria-label="第 2 站">2</b>
+        </li>
+        <li>
+          <time>13:18</time>
+          <div>
+            <strong>康恩市場(Con Market)</strong>
+            <span>停留 00時27分</span>
+          </div>
+          <b aria-label="第 3 站">3</b>
+        </li>
+        <li>
+          <time>13:50</time>
+          <div>
+            <strong>韓市場 (Han Market)</strong>
+            <span>停留 00時40分</span>
+          </div>
+          <b aria-label="第 4 站">4</b>
+        </li>
+        <li>
+          <time>14:52</time>
+          <div>
+            <strong>Danang Marriott Resort &amp; Spa, Non Nuoc Beach Villas</strong>
+            <span>停留 01時00分</span>
+          </div>
+          <b aria-label="第 5 站">5</b>
+        </li>
+        </ol>
+      </article>
+      <article class="day" id="day5">
+        <div class="day-head">
+          <div class="day-date">2/17</div>
+          <div>
+            <p class="day-kicker">第5天 · 2026/02/17</p>
+            <h2>飯店放鬆、購物與 AURA SPA</h2>
+            <p>白天以飯店休息和市區購物為主，傍晚安排按摩後回飯店。</p>
+          </div>
+        </div>
+        <div class="chips">
+          <span>飯店</span><span>購物</span><span>咖啡</span><span>SPA</span>
+        </div>
+        <div class="route">
+          <div>
+            <strong>當日路線</strong>
+            <span>8 個停留點 · 停留合計 9時43分</span>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Danang+Marriott+Resort+%26+Spa%2C+Non+Nuoc+Beach+Villas&amp;destination=Danang+Marriott+Resort+%26+Spa%2C+Non+Nuoc+Beach+Villas&amp;travelmode=driving&amp;waypoints=Vincom+Plaza+Da+Nang%7C%E9%9F%93%E5%B8%82%E5%A0%B4+%28Han+Market%29%7CC%E1%BB%99ng+C%C3%A0+Ph%C3%AA%7CKFC+21+L%C3%AA+Du%E1%BA%A9n%7CDanang+Marriott+Resort+%26+Spa%2C+Non+Nuoc+Beach+Villas%7CAURA+SPA-Massage-Nails-Hair+Wash+%26+Relaxation+In+Da+Nang" target="_blank" rel="noopener">開啟 Google 地圖路線</a>
+        </div>
+        <ol class="timeline">
+          
+        <li>
+          <time>09:00</time>
+          <div>
+            <strong>Danang Marriott Resort &amp; Spa, Non Nuoc Beach Villas</strong>
+            <span>停留 03時00分</span>
+          </div>
+          <b aria-label="第 1 站">1</b>
+        </li>
+        <li>
+          <time>12:21</time>
+          <div>
+            <strong>Vincom Plaza Da Nang</strong>
+            <span>停留 00時19分</span>
+          </div>
+          <b aria-label="第 2 站">2</b>
+        </li>
+        <li>
+          <time>12:48</time>
+          <div>
+            <strong>韓市場 (Han Market)</strong>
+            <span>停留 01時00分</span>
+          </div>
+          <b aria-label="第 3 站">3</b>
+        </li>
+        <li>
+          <time>13:51</time>
+          <div>
+            <strong>Cộng Cà Phê</strong>
+            <span>停留 01時00分</span>
+          </div>
+          <b aria-label="第 4 站">4</b>
+        </li>
+        <li>
+          <time>15:00</time>
+          <div>
+            <strong>KFC 21 Lê Duẩn</strong>
+            <span>停留 01時00分</span>
+          </div>
+          <b aria-label="第 5 站">5</b>
+        </li>
+        <li>
+          <time>16:22</time>
+          <div>
+            <strong>Danang Marriott Resort &amp; Spa, Non Nuoc Beach Villas</strong>
+            <span>停留 01時03分</span>
+          </div>
+          <b aria-label="第 6 站">6</b>
+        </li>
+        <li>
+          <time>17:29</time>
+          <div>
+            <strong>AURA SPA-Massage-Nails-Hair Wash &amp; Relaxation In Da Nang</strong>
+            <span>停留 01時21分</span>
+          </div>
+          <b aria-label="第 7 站">7</b>
+        </li>
+        <li>
+          <time>18:54</time>
+          <div>
+            <strong>Danang Marriott Resort &amp; Spa, Non Nuoc Beach Villas</strong>
+            <span>停留 01時00分</span>
+          </div>
+          <b aria-label="第 8 站">8</b>
+        </li>
+        </ol>
+      </article>
+      <article class="day" id="day6">
+        <div class="day-head">
+          <div class="day-date">2/18</div>
+          <div>
+            <p class="day-kicker">第6天 · 2026/02/18</p>
+            <h2>退房前往峴港機場</h2>
+            <p>早上從度假村出發，抵達機場準備回程。</p>
+          </div>
+        </div>
+        <div class="chips">
+          <span>退房</span><span>機場</span><span>回程</span>
+        </div>
+        <div class="route">
+          <div>
+            <strong>當日路線</strong>
+            <span>2 個停留點 · 停留合計 2時00分</span>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Danang+Marriott+Resort+%26+Spa%2C+Non+Nuoc+Beach+Villas&amp;destination=%E5%B3%B4%E6%B8%AF%E5%9C%8B%E9%9A%9B%E6%A9%9F%E5%A0%B4&amp;travelmode=driving" target="_blank" rel="noopener">開啟 Google 地圖路線</a>
+        </div>
+        <ol class="timeline">
+          
+        <li>
+          <time>08:00</time>
+          <div>
+            <strong>Danang Marriott Resort &amp; Spa, Non Nuoc Beach Villas</strong>
+            <span>停留 01時00分</span>
+          </div>
+          <b aria-label="第 1 站">1</b>
+        </li>
+        <li>
+          <time>09:00</time>
+          <div>
+            <strong>峴港國際機場</strong>
+            <span>停留 01時00分</span>
+          </div>
+          <b aria-label="第 2 站">2</b>
+        </li>
+        </ol>
+      </article>
+      <p class="footer">建議出發前再點每一天的 Google 地圖路線確認即時路況與營業狀態。</p>
+    </main>
+  </div>
+</body>
+</html>
